@@ -1,0 +1,906 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sabor y Estilo en un Solo Lugar</title>
+
+    <!-- Bootstrap 5 mediante CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Estilos personalizados CSS3 -->
+    <style>
+        :root {
+            --principal: #c0392b;
+            --secundario: #ffc107;
+            --oscuro: #242424;
+            --fondo: #fff8ee;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--fondo);
+            color: #333;
+            margin: 0;
+        }
+
+        /* Menú de navegación */
+        .navbar {
+            background-color: var(--principal);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .nav-link:hover {
+            color: var(--secundario);
+        }
+
+        /* Sección Inicio */
+        .inicio {
+            background: linear-gradient(135deg, #a93226, #e67e22);
+            color: white;
+            padding: 90px 20px;
+            text-align: center;
+        }
+
+        .inicio h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .inicio p {
+            font-size: 1.2rem;
+        }
+
+        /* Títulos de las secciones */
+        .titulo-seccion {
+            color: var(--principal);
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        /* Imágenes responsivas */
+        .imagen-principal {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Tarjetas de productos */
+        .card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-img-top {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-title {
+            color: var(--principal);
+            font-weight: bold;
+        }
+
+        .productos {
+            background-color: #ffeed7;
+        }
+
+        /* Botones personalizados */
+        .btn-personalizado {
+            background-color: var(--principal);
+            color: white;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-personalizado:hover {
+            background-color: #922b21;
+            color: white;
+        }
+
+        /* Información adicional */
+        .informacion {
+            background-color: #fff3cd;
+            border-left: 6px solid #e67e22;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Formulario de contacto */
+        .formulario {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control {
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-control:focus {
+            border-color: var(--principal);
+            box-shadow: 0 0 5px rgba(192, 57, 43, 0.3);
+        }
+
+        /* Video */
+        .video-contenedor {
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: var(--oscuro);
+            color: white;
+            padding: 30px 15px;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        /* Media query para tablets */
+        @media (max-width: 992px) {
+            .inicio h1 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+        }
+
+        /* Media query para celulares */
+        @media (max-width: 576px) {
+            .inicio {
+                padding: 50px 15px;
+            }
+
+            .inicio h1 {
+                font-size: 1.9rem;
+            }
+
+            .inicio p {
+                font-size: 1rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.1rem;
+            }
+
+            .card-img-top {
+                height: 180px;
+            }
+
+            .formulario {
+                padding: 20px;
+            }
+
+            .inicio .btn {
+                display: block;
+                margin: 10px auto;
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO Y MENÚ DE NAVEGACIÓN -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container">
+
+                <a class="navbar-brand" href="#inicio">
+                    🍟 PUNTO MIX
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menu"
+                    aria-controls="menu"
+                    aria-expanded="false"
+                    aria-label="Abrir menú de navegación">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#inicio">Inicio</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#nosotros">
+                                Quiénes Somos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#productos">
+                                Productos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#video">Video</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contacto">
+                                Contacto
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main style="padding-top: 65px;">
+
+        <!-- SECCIÓN INICIO -->
+        <section id="inicio" class="inicio">
+
+            <div class="container">
+
+                <h1>Sabor y Estilo en un Solo Lugar</h1>
+
+                <h2 class="h4 mb-4">
+                    Comida rápida, papelería y bazar juvenil
+                </h2>
+
+                <p>
+                    Un emprendimiento pensado para satisfacer las
+                    necesidades de los estudiantes y de toda
+                    nuestra comunidad educativa.
+                </p>
+
+                <p>
+                    Calidad, buenos precios, variedad y una
+                    atención que marca la diferencia.
+                </p>
+
+                <a href="#productos"
+                    class="btn btn-warning btn-lg m-3">
+                    Conoce nuestros productos
+                </a>
+
+                <a href="#contacto"
+                    class="btn btn-outline-light btn-lg m-3">
+                    Contáctanos
+                </a>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN QUIÉNES SOMOS -->
+        <section id="nosotros">
+
+            <div class="container">
+
+                <h2 class="titulo-seccion">Quiénes Somos</h2>
+
+                <div class="row align-items-center g-4">
+
+                    <div class="col-12 col-md-6">
+
+                        <img
+                            src="https://i.ytimg.com/vi/W8pGYXiq_3o/hqdefault.jpg"
+                            class="img-fluid imagen-principal"
+                            alt="Presentación de comida rápida">
+
+                    </div>
+
+                    <article class="col-12 col-md-6">
+
+                        <h3>Bienvenidos a PUNTO MIX</h3>
+
+                        <p>
+                            Somos un emprendimiento ubicado en el
+                            sector de Llacao, Cuenca, frente al
+                            Colegio Técnico Gabriel Arsenio Ullauri.
+                        </p>
+
+                        <p>
+                            Nuestra propuesta nace de la necesidad
+                            de ofrecer a los estudiantes alimentos
+                            deliciosos, económicos y de fácil acceso,
+                            acompañados de una atención amable.
+                        </p>
+
+                        <p>
+                            Inicialmente ofreceremos salchipapas y
+                            bebidas no alcohólicas. Posteriormente,
+                            incorporaremos una papelería y bazar
+                            juvenil para complementar las necesidades
+                            de nuestros clientes.
+                        </p>
+
+                        <a href="#productos"
+                            class="btn btn-personalizado">
+                            Descubre nuestra propuesta
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <!-- Misión, visión y valores -->
+                <div class="row g-4 mt-4">
+
+                    <article class="col-12 col-md-4">
+                        <div class="card h-100 p-3 text-center">
+
+                            <div class="display-5">🎯</div>
+
+                            <h3 class="card-title h4">Misión</h3>
+
+                            <p>
+                                Ofrecer productos de calidad,
+                                accesibles y preparados con higiene,
+                                brindando una atención cercana
+                                a la comunidad educativa.
+                            </p>
+
+                        </div>
+                    </article>
+
+                    <article class="col-12 col-md-4">
+                        <div class="card h-100 p-3 text-center">
+
+                            <div class="display-5">🚀</div>
+
+                            <h3 class="card-title h4">Visión</h3>
+
+                            <p>
+                                Consolidarnos como un emprendimiento
+                                reconocido en Llacao por su calidad,
+                                innovación y variedad de productos.
+                            </p>
+
+                        </div>
+                    </article>
+
+                    <article class="col-12 col-md-4">
+                        <div class="card h-100 p-3 text-center">
+
+                            <div class="display-5">🤝</div>
+
+                            <h3 class="card-title h4">Valores</h3>
+
+                            <p>
+                                Responsabilidad, respeto, honestidad,
+                                higiene, compromiso y calidad
+                                en el servicio al cliente.
+                            </p>
+
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PRODUCTOS Y SERVICIOS -->
+        <section id="productos" class="productos">
+
+            <div class="container">
+
+                <h2 class="titulo-seccion">
+                    Nuestros Productos y Servicios
+                </h2>
+
+                <p class="text-center mb-5">
+                    Una propuesta que crecerá junto a las
+                    necesidades de nuestros clientes.
+                </p>
+
+                <div class="row g-4">
+
+                    <!-- Producto 1 -->
+                    <article class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card h-100">
+
+                            <img
+                                src="https://i.ytimg.com/vi/W8pGYXiq_3o/hqdefault.jpg"
+                                class="card-img-top img-fluid"
+                                alt="Salchipapas">
+
+                            <div class="card-body text-center">
+
+                                <h3 class="card-title h5">
+                                    Salchipapas
+                                </h3>
+
+                                <p class="card-text">
+                                    Deliciosas papas fritas con
+                                    salchichas y diferentes salsas.
+                                </p>
+
+                                <span class="badge bg-success mb-3">
+                                    Primera etapa
+                                </span>
+
+                                <br>
+
+                                <a href="#contacto"
+                                    class="btn btn-personalizado">
+                                    Consultar
+                                </a>
+
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Producto 2 -->
+                    <article class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card h-100">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600"
+                                class="card-img-top img-fluid"
+                                alt="Bebidas refrescantes">
+
+                            <div class="card-body text-center">
+
+                                <h3 class="card-title h5">Bebidas</h3>
+
+                                <p class="card-text">
+                                    Bebidas refrescantes y no
+                                    alcohólicas para acompañar
+                                    tus alimentos.
+                                </p>
+
+                                <span class="badge bg-success mb-3">
+                                    Primera etapa
+                                </span>
+
+                                <br>
+
+                                <a href="#contacto"
+                                    class="btn btn-personalizado">
+                                    Consultar
+                                </a>
+
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Producto 3 -->
+                    <article class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card h-100">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600"
+                                class="card-img-top img-fluid"
+                                alt="Cuadernos y artículos de papelería">
+
+                            <div class="card-body text-center">
+
+                                <h3 class="card-title h5">Papelería</h3>
+
+                                <p class="card-text">
+                                    Cuadernos, esferos, materiales
+                                    escolares y útiles educativos.
+                                </p>
+
+                                <span class="badge bg-warning text-dark mb-3">
+                                    Próximamente
+                                </span>
+
+                                <br>
+
+                                <a href="#contacto"
+                                    class="btn btn-outline-danger">
+                                    Más información
+                                </a>
+
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Producto 4 -->
+                    <article class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card h-100">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600"
+                                class="card-img-top img-fluid"
+                                alt="Accesorios juveniles">
+
+                            <div class="card-body text-center">
+
+                                <h3 class="card-title h5">
+                                    Bazar juvenil
+                                </h3>
+
+                                <p class="card-text">
+                                    Accesorios, detalles, regalos
+                                    y artículos juveniles para
+                                    diferentes ocasiones.
+                                </p>
+
+                                <span class="badge bg-warning text-dark mb-3">
+                                    Próximamente
+                                </span>
+
+                                <br>
+
+                                <a href="#contacto"
+                                    class="btn btn-outline-danger">
+                                    Más información
+                                </a>
+
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- INFORMACIÓN COMPLEMENTARIA -->
+                <aside class="informacion mt-5">
+
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6">
+
+                            <h3 class="h4">🎉 Promociones</h3>
+
+                            <p>
+                                Proyectamos ofrecer combos de
+                                salchipapas y bebidas a precios
+                                accesibles para los estudiantes.
+                            </p>
+
+                        </div>
+
+                        <div class="col-12 col-md-6">
+
+                            <h3 class="h4">🕒 Horarios de atención</h3>
+
+                            <p>
+                                Atención planificada de acuerdo
+                                con los horarios y recesos de
+                                la comunidad educativa.
+                            </p>
+
+                        </div>
+
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN VIDEO -->
+        <section id="video">
+
+            <div class="container">
+
+                <h2 class="titulo-seccion">
+                    Conoce nuestra propuesta
+                </h2>
+
+                <p class="text-center">
+                    Video relacionado con la preparación
+                    de salchipapas.
+                </p>
+
+                <div class="row justify-content-center">
+
+                    <div class="col-12 col-md-10 col-lg-8">
+
+                        <div class="ratio ratio-16x9 video-contenedor">
+
+                            <iframe
+                                src="https://www.youtube.com/embed/W8pGYXiq_3o"
+                                title="Video relacionado con salchipapas"
+                                allowfullscreen
+                                loading="lazy">
+                            </iframe>
+
+                        </div>
+
+                        <div class="text-center mt-3">
+
+                            <a href="https://www.youtube.com/watch?v=W8pGYXiq_3o"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-danger">
+                                Ver video en YouTube
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contacto" class="productos">
+
+            <div class="container">
+
+                <h2 class="titulo-seccion">Contáctanos</h2>
+
+                <div class="row g-4">
+
+                    <!-- Formulario -->
+                    <article class="col-12 col-lg-7">
+
+                        <div class="formulario">
+
+                            <h3 class="h4 mb-4">
+                                Envíanos un mensaje
+                            </h3>
+
+                            <form id="formularioContacto">
+
+                                <div class="mb-3">
+
+                                    <label for="nombre"
+                                        class="form-label">
+                                        Nombre completo
+                                    </label>
+
+                                    <input type="text"
+                                        class="form-control"
+                                        id="nombre"
+                                        name="nombre"
+                                        placeholder="Escribe tu nombre"
+                                        required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="correo"
+                                        class="form-label">
+                                        Correo electrónico
+                                    </label>
+
+                                    <input type="email"
+                                        class="form-control"
+                                        id="correo"
+                                        name="correo"
+                                        placeholder="ejemplo@correo.com"
+                                        required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="asunto"
+                                        class="form-label">
+                                        Asunto
+                                    </label>
+
+                                    <input type="text"
+                                        class="form-control"
+                                        id="asunto"
+                                        name="asunto"
+                                        placeholder="Motivo de tu mensaje"
+                                        required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="mensaje"
+                                        class="form-label">
+                                        Mensaje
+                                    </label>
+
+                                    <textarea
+                                        class="form-control"
+                                        id="mensaje"
+                                        name="mensaje"
+                                        rows="5"
+                                        placeholder="Escribe tu mensaje"
+                                        required></textarea>
+
+                                </div>
+
+                                <button type="submit"
+                                    class="btn btn-personalizado w-100">
+                                    Enviar mensaje
+                                </button>
+
+                                <button type="reset"
+                                    class="btn btn-outline-secondary w-100 mt-3">
+                                    Limpiar formulario
+                                </button>
+
+                                <div id="respuesta"
+                                    class="alert alert-info mt-3 d-none"
+                                    role="status">
+                                    Formulario validado correctamente.
+                                    Esta es una demostración académica;
+                                    el mensaje no ha sido enviado.
+                                </div>
+
+                            </form>
+                        </div>
+                    </article>
+
+                    <!-- Datos de contacto -->
+                    <aside class="col-12 col-lg-5">
+
+                        <div class="card p-4 h-100">
+
+                            <h3 class="card-title h4">
+                                Información de contacto
+                            </h3>
+
+                            <hr>
+
+                            <p>
+                                <strong>📍 Ubicación:</strong><br>
+                                Llacao, Cuenca, Ecuador.
+                            </p>
+
+                            <p>
+                                Frente al Colegio Técnico
+                                Gabriel Arsenio Ullauri.
+                            </p>
+
+                            <p>
+                                <strong>👥 Atención:</strong><br>
+                                Estudiantes, docentes, familias
+                                y comunidad en general.
+                            </p>
+
+                            <p>
+                                <strong>🍟 Emprendimiento:</strong><br>
+                                PUNTO MIX — Sabor y Estilo
+                                en un Solo Lugar.
+                            </p>
+
+                            <hr>
+
+                            <h4 class="h5">Enlaces de interés</h4>
+
+                            <a href="https://www.google.com/maps/search/?api=1&query=Colegio+Tecnico+Gabriel+Arsenio+Ullauri+Llacao+Cuenca"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-success m-1">
+                                📍 Ver ubicación
+                            </a>
+
+                            <a href="https://www.facebook.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-primary m-1">
+                                Facebook
+                            </a>
+
+                            <a href="https://www.instagram.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-danger m-1">
+                                Instagram
+                            </a>
+
+                            <a href="https://mail.google.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-outline-dark m-1">
+                                Correo electrónico
+                            </a>
+
+                        </div>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <div class="container">
+
+            <h3 class="h4 text-warning">
+                PUNTO MIX
+            </h3>
+
+            <p>Sabor y Estilo en un Solo Lugar</p>
+
+            <p>Desarrollado por: Angélica Salinas</p>
+
+            <p>Universidad Estatal Amazónica</p>
+
+            <p>Asignatura: Desarrollo de Aplicaciones Web</p>
+
+            <p>Proyecto Integrador – Unidad 1 – Semana 4</p>
+
+            <hr>
+
+            <p>
+                &copy; 2026 PUNTO MIX.
+                Todos los derechos reservados.
+            </p>
+
+            <a href="#inicio"
+                class="btn btn-outline-warning mt-3">
+                Volver al inicio ↑
+            </a>
+
+        </div>
+    </footer>
+
+    <!-- JavaScript de Bootstrap -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Validación demostrativa del formulario -->
+    <script>
+        document.getElementById("formularioContacto")
+            .addEventListener("submit", function(evento) {
+
+                evento.preventDefault();
+
+                document.getElementById("respuesta")
+                    .classList.remove("d-none");
+
+                this.reset();
+            });
+    </script>
+
+</body>
+</html>
